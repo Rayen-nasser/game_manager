@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Manager | Unified Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Fail-safe UI controls
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Game Data Manager</h1>
+            <p>Unified REST API · MongoDB · PostgreSQL · Live Logs</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Section 1: Player Manager -->
+            <section class="card" id="player-manager">
+                <div class="card-header">
+                    <h2><i data-lucide="users"></i> Player Manager</h2>
+                    <div class="actions">
+                        <input type="text" id="player-search" placeholder="Search username...">
+                    </div>
+                </div>
+                <div class="scroll-area" id="players-list">
+                    <!-- Players populated by JS -->
+                    <div class="loading">Loading players...</div>
+                </div>
+            </section>
+
+            <!-- Section 2: Live Leaderboard -->
+            <section class="card" id="leaderboard">
+                <div class="card-header">
+                    <h2><i data-lucide="trophy"></i> Live Leaderboard</h2>
+                    <button id="refresh-leaderboard" class="btn-icon"><i data-lucide="refresh-cw"></i></button>
+                </div>
+                <div class="scroll-area">
+                    <table id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Username</th>
+                                <th>Total Score</th>
+                                <th>Games</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Leaderboard populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 3: Social Graph Viewer -->
+            <section class="card" id="social-graph">
+                <div class="card-header">
+                    <h2><i data-lucide="share-2"></i> Social Graph Pathfinder</h2>
+                    <span class="badge" id="friendship-count">0 relations</span>
+                </div>
+                <div class="path-controls">
+                    <div class="input-group">
+                        <input type="text" id="path-start" placeholder="Start Username">
+                        <input type="text" id="path-end" placeholder="Target Username">
+                    </div>
+                    <button id="find-path-btn" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                        <i data-lucide="search" style="width: 16px;"></i> Find Shortest Connection
+                    </button>
+                </div>
+                <div id="path-result-container" class="path-result-hidden">
+                    <!-- Results populated by JS -->
+                </div>
+                <div class="scroll-area" id="social-list">
+                    <!-- Social relations populated by JS -->
+                </div>
+            </section>
+
+            <!-- Section 4: Log Analytics Panel -->
+            <section class="card" id="log-analytics">
+                <div class="card-header">
+                    <h2><i data-lucide="terminal"></i> Log Analytics</h2>
+                    <button id="refresh-logs" class="btn-icon"><i data-lucide="play"></i></button>
+                </div>
+                <div class="scroll-area" id="logs-panel">
+                    <!-- Logs populated by JS -->
+                </div>
+                <div class="stats-footer" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-secondary);">
+                    <div id="global-stats">Analyzing logs...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <script src="/static/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
